@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicPlayer</title>
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/MusicPlayer.css">
+    <!-- IcoMoon -->
+    <link rel="stylesheet" href="css/icomoon/style.css">
+</head>
+
+<body>
+    <audio id="myAudio"></audio>
+
+    <div class="container py-5">
+        <div class="card">
+            <!-- 新增歌曲 -->
+            <div class="add-song-wrapper">
+                <label class="icon-plus add-song-btn" title="新增歌曲">
+                    <input type="file" class="d-none" id="addAudio" accept="audio/*">
+                </label>
+            </div>
+            <!-- 刪除功能的menu -->
+            <div id="customMenu">
+                <div class="menu-item" style="color: #2ab91dcc;" onclick="deleteSong()">刪除歌曲</div>
+            </div>
+            <div class="card-body d-flex text-center">
+                <img src="image/logo.png">
+            </div>
+            <div class="mt-auto pt-3 align-self-start">
+                <!-- 音樂選單 -->
+                <div class="btn-group dropup mb-2">
+                    <button type="button" class="btn btn-dark dropdown-toggle dropdown-btn" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        音樂選單
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark" id="audioDropDownMenu"></ul>
+                </div>
+            </div>
+            <div class="card-footer ">
+                <!-- 選單與播放控制鍵 -->
+                <div class="row align-items-center justify-content-start control-buttons">
+                    <!-- 音樂名稱 -->
+                    <div class="col-2" id="audioName"></div>
+                    <div class="col-2 d-flex justify-content-end">
+                        <!-- 停止 -->
+                        <button onclick="stopAudio()" id="btnStop" class="icon-stop" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="停止"></button>
+                    </div>
+                    <!-- 播放控制鍵 -->
+                    <div class="col d-flex justify-content-center align-items-center gap-2 control-buttons">
+                        <button onclick="backward()" id="btnBackward" class="icon-undo" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="倒退10秒"></button>
+                        <button onclick="lastAudio()" id="btnLastAudio" class="icon-backward2" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="上一首"></button>
+                        <button onclick="playAudio()" id="btnPlay" class="icon-play2" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="播放"></button>
+                        <button onclick="nextAudio()" id="btnNextAudio" class="icon-forward3" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="下一首"></button>
+                        <button onclick="forward()" id="btnForward" class="icon-redo" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="快進10秒"></button>
+                    </div>
+                    <div class="col-2">
+                        <!-- 切換循環 -->
+                        <button onclick="toggleLoop()" id="btnLoop" class="icon-loop ms-auto" data-bs-toggle="tooltip"
+                            data-bs-placement="top" title="單曲循環">
+                        </button>
+                    </div>
+                    <div class="col-2 "></div>
+                </div>
+
+                <div class="row align-items-center mt-1">
+                    <!-- 播放狀態 -->
+                    <div class="col-2" id="playStatus"></div>
+                    <!-- 音樂進度條 -->
+                    <div class="col d-flex align-items-center justify-content-between gap-2">
+                        <div class="fs-6 time-text" id="audioTimeState">00:00</div>
+                        <div class="progress flex-grow-1" id="progress" role="progressbar" aria-label="音樂進度條"
+                            aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div class="fs-6 time-text" id="audioDuration">00:00</div>
+                    </div>
+
+                    <!-- 靜音與音量調整 -->
+                    <div class="col-2 d-flex align-items-center justify-content-center gap-2">
+                        <span onclick="muteAudio()" id="btnMute" class="icon-volume-medium"></span>
+                        <input type="range" id="volRangeBar" min="0" max="100" oninput="setVolume()">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script>
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+    <script src="js/MusicPlayer.js"></script>
+</body>
+
+</html>
